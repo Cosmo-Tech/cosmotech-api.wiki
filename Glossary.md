@@ -1,4 +1,3 @@
-# Glossary
 * ADT: Azure Digital Twins. A Microsoft Platform to manage Digital Twins which is pre-connected with the Cosmo Tech Platform and Tooling.
 * BI Service: A SaaS BI service like Microsoft PowerBI which is able to share externally its reports.
 * Connector: A software which connect a specific system to read or write Data compatible with Run Templates.
