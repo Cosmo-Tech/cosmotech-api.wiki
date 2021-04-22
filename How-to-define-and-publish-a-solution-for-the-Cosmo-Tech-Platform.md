@@ -8,7 +8,6 @@ The Solution.yaml structure can be found in the [OpenAPI definition of the Solut
 
 Example:
 ```yaml
-id: "1"
 key: Brewery Solution
 name:  Brewery Solution
 description: A Brewery Supplier Solution Model which simulate stock, production, transport and customer satisfaction
@@ -37,9 +36,6 @@ run_templates:
     EngineResource:
       storageType: local
       resourcePath: run_templates/hundred/engine/
-    datasetSchemaResource:
-      storageType: local
-      resourcePath: run_templates/hundred/schema
     parameterGroups:
       - id: consumers
         labels:
