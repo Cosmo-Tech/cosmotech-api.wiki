@@ -1,9 +1,9 @@
 The Parameter Handler has the responsibility to apply the Scenario Parameters values to the Datasets which will be used by the engine.
-It is run during the ApplyingScenarioParameters step of the [ScenarioRun Life Cycle](ScenarioRun-Life-Cycle.md).
+It is run during the ApplyingScenarioParameters step of the [ScenarioRun Life Cycle](ScenarioRun Life Cycle).
 
 ## Python project
 A Parameter Handler is a **Python 3** project stored by default in **run_templates/%CSM_RUNTEMPLATE_ID%/parameters_handler/**.
-The storage place can be set in the [Solution.yaml](How-to-define-and-publish-a-solution-for-the-Cosmo-Tech-Platform.md) definition.
+The storage place can be set in the [Solution.yaml](How to define and publish a solution for the Cosmo Tech Platform) definition.
 
 The Parameter Handler must contains at least a **main.py** file which is the entry point called by the Cosmo Tech Platform.
 It can define to a **requirements.txt** file to define specific dependancies.
