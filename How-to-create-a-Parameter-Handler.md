@@ -11,15 +11,15 @@ Apart from this considerations the Python project can be organize the way you wa
 
 The main.py Python script will be executed in an environment definining the followinf Env Vars:
 ``` bash
-AZURE_TENANT_ID: "12345678"
-AZURE_CLIENT_ID: "12345678"
-AZURE_CLIENT_SECRET: azertyuiop
-CSM_API_URL: https://api.comostech.com
-CSM_API_TOKEN: azertyuiopqsdfghjklm
-CSM_PARAMETERS_HANDLER_PROVIDER: local
-CSM_PARAMETERS_HANDLER_PATH: run_templates/hundred/parameters_handler/
-CSM_DATASET_ABSOLUTE_PATH: /mnt/scenariorun-data
-CSM_PARAMETERS_ABSOLUTE_PATH: /mnt/scenariorun-parameters
+AZURE_TENANT_ID="12345678"
+AZURE_CLIENT_ID="12345678"
+AZURE_CLIENT_SECRET=azertyuiop
+CSM_API_URL=https://api.comostech.com
+CSM_API_TOKEN=azertyuiopqsdfghjklm
+CSM_PARAMETERS_HANDLER_PROVIDER=local
+CSM_PARAMETERS_HANDLER_PATH=run_templates/hundred/parameters_handler/
+CSM_DATASET_ABSOLUTE_PATH=/mnt/scenariorun-data
+CSM_PARAMETERS_ABSOLUTE_PATH=/mnt/scenariorun-parameters
 ```
 
 The goal of a Parameter Handler project is to modify in place the Dataset files in $CSM_DATASET_ABSOLUTE_PATH with the information of the input parameters in $CSM_PARAMETERS_ABSOLUTE_PATH.
