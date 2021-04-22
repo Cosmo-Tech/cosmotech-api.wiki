@@ -27,7 +27,8 @@ The goal of a Parameter Handler project is to modify inplace the Dataset files i
 
 ## Dataset files
 Dataset files in $CSM_DATASET_ABSOLUTE_PATH are CSV files compatible with the CosML loaders.
-Each Dataset is stored in a directory named with the Dataset Id to avoid file name conflict in $CSM_DATASET_ABSOLUTE_PATH/{%DATASETID%}.
+Each Dataset stores its files in $CSM_DATASET_ABSOLUTE_PATH/{%DATASETID%}.
+2 Datasets cannot fetch the same entity or relationship.
 
 ## Input parameters parameters.json file
 Input parameters values are stored in a json file in $CSM_PARAMETERS_ABSOLUTE_PATH/parameters.json has the following structure:
@@ -67,3 +68,67 @@ csm twin-engine docker release [options]
 If the Parameter Handler project is stored in a remote Storage you must upload it with the appropriate storage tools and set its URI in the Solution.yaml file.
 
 *Don't forget to put a requirements.txt file for every dependency your Project needs.*
+
+## Example script
+``` python
+import os
+from pathlib import Path
+import json
+from types import SimpleNamespace
+import logging
+import csv
+from tempfile import NamedTemporaryFile
+import shutil
+
+def getValue(values, searchId):
+    for v in values:
+        if searchId == v.parameterId:
+            return v
+    logging.warning("Parameter not found")
+
+dataPath = Path(os.environ["CSM_DATASET_ABSOLUTE_PATH"])
+customerPath = dataPath / "BE_Customer.csv"
+roomPath = dataPath / "CustomerRoom.csv"
+parametersPath = Path(os.environ["CSM_PARAMETERS_ABSOLUTE_PATH"])
+parametersFile = parametersPath / "parameters.json"
+
+with open(parametersFile, 'r') as f:
+    parameters = json.load(f, object_hook=lambda d: SimpleNamespace(**d))
+
+pValues = parameters.parametersValues
+
+prefixParam = getValue(pValues, "prefix")
+prefix = prefixParam.value
+tempfile = NamedTemporaryFile('w+t', newline='', delete=False)
+
+with open(customerPath, newline='') as csvfile:
+    customerReader = csv.reader(csvfile)
+    customerWriter = csv.writer(tempfile)
+    line = 0
+    for row in customerReader:
+        if line > 0:
+            name = row[1]
+            newname = prefix + name
+            print(name + "=>" + newname)
+            row[1] = newname
+        customerWriter.writerow(row)
+        line = line + 1
+shutil.move(tempfile.name, customerPath)
+
+tempfile = NamedTemporaryFile('w+t', newline='', delete=False)
+with open(roomPath, newline='') as csvfile:
+    roomReader = csv.reader(csvfile)
+    roomWriter = csv.writer(tempfile)
+    line = 0
+    for row in roomReader:
+        if line > 0:
+            left = row[0]
+            newleft = prefix + left
+            row[0] = newleft
+            right = row[1]
+            newright = prefix + right
+            row[1] = newright
+        roomWriter.writerow(row)
+        line = line + 1
+shutil.move(tempfile.name, roomPath)
+```

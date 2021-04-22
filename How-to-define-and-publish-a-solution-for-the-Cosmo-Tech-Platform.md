@@ -21,21 +21,11 @@ run_templates:
   - id: hundred
     name: Full simulation 100 steps
     description: Run a full simulation with 100 steps
-    useDirectCsmSimulator: false
     csmSimulation: DeployedSimulation
     tags:
       - Full
       - Supply
     computeSize: highcpu
-    parametersHandlerResource:
-      storageType: local
-      resourcePath: run_templates/hundred/parameters_handler/
-    datasetValidatorResource:
-      storageType: local
-      resourcePath: run_templates/hundred/validator/
-    EngineResource:
-      storageType: local
-      resourcePath: run_templates/hundred/engine/
     parameterGroups:
       - id: consumers
         labels:
