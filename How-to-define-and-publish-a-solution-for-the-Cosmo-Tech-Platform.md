@@ -4,7 +4,7 @@ First you need to be in a valid Cosmo Tech Project created with:
 csm init --sdk-version 8.0 --project myproject
 ```
 In the root path of the projet $PROJECT, you need to create a Solution.yaml file.
-The Solution.yaml structure can be found in the [OpenAPI definition of the Solution service](https://github.com/Cosmo-Tech/cosmotech-api/blob/2b2182608a6bf9f5ec9471833614009b328055fe/solution/src/main/openapi/solutions.yaml#L199).
+The Solution.yaml structure can be found in the [OpenAPI definition of the Solution service](https://github.com/Cosmo-Tech/cosmotech-api/blob/b9a18e09c72a64f8cdc85db53c5a85eb92031744/solution/src/main/openapi/solutions.yaml#L199).
 
 Example:
 ```yaml
@@ -16,6 +16,19 @@ version: "1.0.0"
 url: https://github.com/Cosm-Tech/brewery.git
 tags:
   - Brewery
+parameters:
+  - id: prefix
+    labels:
+      fr: Prefix des noms
+      en: Names prefix
+    varType: string
+parameterGroups:
+  - id: consumers
+    labels:
+      fr: Consommateurs
+      en: Consumers
+    parameters:
+      - prefix
 run_templates:
   - id: hundred
     name: Full simulation 100 steps
@@ -25,15 +38,18 @@ run_templates:
       - Full
       - Supply
     computeSize: highcpu
+    parametersHandlerResource:
+      storageType: local
+      resourcePath: run_templates/hundred/parameters_handler/
+    datasetValidatorResource:
+      storageType: local
+      resourcePath: run_templates/hundred/validator/
+    engineResource:
+      storageType: local
+      resourcePath: run_templates/hundred/engine/
+    datasetSchemaResource:
+      storageType: local
+      resourcePath: run_templates/hundred/schema
     parameterGroups:
-      - id: consumers
-        labels:
-          fr: Consommateurs
-          en: Consumers
-        parameters:
-          - id: prefix
-            labels:
-              fr: Prefix des noms
-              en: Names prefix
-            varType: string
+      - consumers
 ```
