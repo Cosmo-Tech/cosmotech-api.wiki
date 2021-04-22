@@ -4,7 +4,7 @@ First you need to be in a valid Cosmo Tech Project created with:
 csm init --sdk-version 8.0 --project myproject
 ```
 In the root path of the projet $PROJECT, you need to create a Solution.yaml file.
-The Solution.yaml structure can be found in the [OpenAPI definition of the Solution service](https://github.com/Cosmo-Tech/cosmotech-api/blob/b9a18e09c72a64f8cdc85db53c5a85eb92031744/solution/src/main/openapi/solutions.yaml#L199).
+The Solution.yaml structure can be found in the [OpenAPI definition of the Solution service](https://github.com/Cosmo-Tech/cosmotech-api/blob/b48652e6dc8d0c459e75ecaec63fa88e84b738a6/solution/src/main/openapi/solutions.yaml#L199).
 
 Example:
 ```yaml
