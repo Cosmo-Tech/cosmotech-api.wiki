@@ -1,5 +1,5 @@
 The Parameter Handler has the responsibility to apply the Scenario Parameters values to the Datasets which will be used by the engine.
-It is run during the ApplyingScenarioParameters step of the [ScenarioRun Life Cycle](ScenarioRun Life Cycle).
+It is run during the ApplyingScenarioParameters step of the [ScenarioRun Life Cycle]("ScenarioRun Life Cycle").
 
 ## Python project
 A Parameter Handler is a **Python 3** project stored by default in **run_templates/%CSM_RUNTEMPLATE_ID%/parameters_handler/**.
