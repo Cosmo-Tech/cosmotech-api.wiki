@@ -13,7 +13,6 @@ name:  Brewery Solution
 description: A Brewery Supplier Solution Model which simulate stock, production, transport and customer satisfaction
 repository: brewery_solution
 version: "1.0.0"
-ownerId: "1"
 url: https://github.com/Cosm-Tech/brewery.git
 tags:
   - Brewery
