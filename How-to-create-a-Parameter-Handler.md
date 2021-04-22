@@ -52,7 +52,7 @@ parametersValues:
 ```
 Input parameters values example file:
 ``` json
-{ parametersValues: [{"parameterId": "prefix", "varType": "string", "value": "new"}]}
+{ "parametersValues": [{"parameterId": "prefix", "varType": "string", "value": "new"}]}
 ```
 
 ### Parameters referencing Datasets
