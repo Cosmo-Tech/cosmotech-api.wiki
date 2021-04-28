@@ -12,7 +12,7 @@ Your Python module must return a return code of 0 if everyting ran fine or anoth
 
 Apart this predefined settings, you can organize your project as you want.
 
-## Local deploiement
+## Local deployment
 Run templates step handlers must be available in Cosmo Tech project directory under code/run_templates/%CSM_RUN_TEMPLATE_ID%/.
 Each resource handler as its own directory:
 - Parameters handler: `parameters-handler/`
@@ -32,8 +32,7 @@ For example for a *Parameters handler*:
       storageType: local
 ```
 
-## Cloud deploiement
-### Cloud Storage
+## Cloud deployment
 You can deploy a Run Template step handler in a Cloud Storage.
 This has the advantage to allow you to deploy only this resource without deploying the whole Solution.
 
