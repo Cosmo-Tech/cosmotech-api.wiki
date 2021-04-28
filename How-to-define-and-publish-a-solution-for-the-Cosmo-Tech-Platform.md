@@ -3,10 +3,12 @@ First you need to be in a valid Cosmo Tech Project created with:
 ```bash
 csm init --sdk-version 8.0 --project myproject
 ```
-In the root path of the projet $PROJECT, you need to create a Solution.yaml file.
-The Solution.yaml structure and properties definition can be found in the [OpenAPI definition of the Solution service](https://github.com/Cosmo-Tech/cosmotech-api/blob/main/solution/src/main/openapi/solutions.yaml#L242)
+In the root path of the projet $PROJECT, you need to create a `Solution.yaml` file.
 
-Example:
+## OpenAPI Solution Schema Documentation
+The `Solution.yaml` structure and properties definition can be found in the [OpenAPI definition of the Solution service](https://github.com/Cosmo-Tech/cosmotech-api/blob/main/solution/src/main/openapi/solutions.yaml#L242)
+
+## Example
 ```yaml
 key: Brewery Solution
 name:  Brewery Solution
