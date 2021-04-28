@@ -5,6 +5,7 @@ It can be deployed either localy or in a cloud storage.
 A Run template step handler is a Python project which must have at least a mandatory `main.py` file.
 This `main.py` file is the entry point of the handler.
 You can define too a `requirements.txt` file which will be used to install any dependencies for your project.
+Your Python module must return a return code of 0 if everyting ran fine or another code in case of issue (by raising an exception for instance).
 Apart this predefined settings, you can organize your project as you want.
 
 ## Local deploiement
