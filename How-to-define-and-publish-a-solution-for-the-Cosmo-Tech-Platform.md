@@ -40,18 +40,6 @@ run_templates:
       - Full
       - Supply
     computeSize: highcpu
-    parametersHandlerResource:
-      storageType: local
-      resourcePath: run_templates/hundred/parameters_handler/
-    datasetValidatorResource:
-      storageType: local
-      resourcePath: run_templates/hundred/validator/
-    engineResource:
-      storageType: local
-      resourcePath: run_templates/hundred/engine/
-    datasetSchemaResource:
-      storageType: local
-      resourcePath: run_templates/hundred/schema
     parameterGroups:
       - consumers
 ```
