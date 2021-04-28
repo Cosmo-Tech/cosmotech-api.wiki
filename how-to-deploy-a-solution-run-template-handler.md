@@ -1,4 +1,4 @@
-A Run template step handler resource is a Python project which is responsible to handle one of the [Simulation life cycle step)(ScenarioRun-Life-Cycle) for a Run Template.
+A Run template step handler resource is a Python project which is responsible to handle one of the [Simulation life cycle step](ScenarioRun-Life-Cycle) for a Run Template.
 It can be deployed either localy or in a cloud storage.
 
 ## Project structure
