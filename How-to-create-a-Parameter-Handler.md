@@ -1,5 +1,7 @@
 The Parameter Handler has the responsibility to apply the Scenario Parameters values to the Datasets which will be used by the engine.
+
 It is run during the ApplyingScenarioParameters step of the [ScenarioRun Life Cycle](ScenarioRun-Life-Cycle).
+
 Please read first this general how-to about [Solution Run Template Handlers](how-to-deploy-a-solution-run-template-handler).
 
 ## Python project
@@ -7,7 +9,9 @@ A Parameter Handler is a **Python 3** project stored by default in **run_templat
 The storage place can be set in the [Solution.yaml](How-to-define-and-publish-a-solution-for-the-Cosmo-Tech-Platform) definition.
 
 The Parameter Handler must contains at least a **main.py** file which is the entry point called by the Cosmo Tech Platform.
+
 It can define to a **requirements.txt** file to define specific dependancies.
+
 Apart from this considerations the Python project can be organize the way you want.
 
 The main.py Python script will be executed in an environment definining the followinf Env Vars:
@@ -23,8 +27,8 @@ CSM_DATASET_ABSOLUTE_PATH=/mnt/scenariorun-data
 CSM_PARAMETERS_ABSOLUTE_PATH=/mnt/scenariorun-parameters
 ```
 
-The goal of a Parameter Handler project is to modify inplace the Dataset files in $CSM_DATASET_ABSOLUTE_PATH with the information of the input parameters in $CSM_PARAMETERS_ABSOLUTE_PATH.
-*It is the responsibility to the Parameter Handler to copy files before modifications if needed.*
+The goal of a Parameter Handler project is to modify **inplace** the Dataset files in $CSM_DATASET_ABSOLUTE_PATH with the information of the input parameters in $CSM_PARAMETERS_ABSOLUTE_PATH.
+
 
 ## Dataset files
 Dataset files in $CSM_DATASET_ABSOLUTE_PATH are CSV files compatible with the CosML loaders.
