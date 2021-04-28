@@ -1,16 +1,17 @@
 A ScenarioRun follow this life cycle:
 1. FetchingDatasets
 2. FetchingScenarioParameters
-3. ApplyingScenarioParameters
-4. ValidatingScenarioData
+3. ApplyingScenarioParameters \*
+4. ValidatingScenarioData \*
 5. SendingScenarioDataToDataWarehouse
-6. PreRun
-7. Running
-8. PostRun
+6. PreRun \*
+7. Running \*
+8. PostRun \*
 9. Success
 10. Failed
 
 Every life cycle steps except Running are optionals.
+\* steps are provided by the Solution.
 
 ## Queued
 The ScenarioRun is queued in Platform Compute Cluster and is waiting for execution.
