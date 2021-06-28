@@ -5,7 +5,7 @@ It is run during the ApplyingScenarioParameters step of the [ScenarioRun Life Cy
 Please read first this general how-to about [Solution Run Template Handlers](how-to-deploy-a-solution-run-template-handler).
 
 ## Python project
-A Parameter Handler is a **Python 3** project stored by default in **run_templates/%CSM_RUNTEMPLATE_ID%/parameters_handler/**.
+A Parameter Handler is a **Python 3** project stored by default in **code/run_templates/%CSM_RUNTEMPLATE_ID%/parameters_handler/**.
 The storage place can be set in the [Solution.yaml](How-to-define-and-publish-a-solution-for-the-Cosmo-Tech-Platform) definition.
 
 The Parameter Handler must contains at least a **main.py** file which is the entry point called by the Cosmo Tech Platform.
@@ -32,8 +32,7 @@ The goal of a Parameter Handler project is to modify **inplace** the Dataset fil
 
 ## Dataset files
 Dataset files in $CSM_DATASET_ABSOLUTE_PATH are CSV files compatible with the CosML loaders.
-Each Dataset stores its files in $CSM_DATASET_ABSOLUTE_PATH/{%DATASETID%}.
-2 Datasets cannot fetch the same entity or relationship.
+Each Dataset stores its files in $CSM_DATASET_ABSOLUTE_PATH.
 
 ## Input parameters parameters.json file
 Input parameters values are stored in a json file in $CSM_PARAMETERS_ABSOLUTE_PATH/parameters.json has the following structure:
@@ -63,10 +62,10 @@ Input parameters values example file:
 
 ### Parameters referencing Datasets
 Some input parameters have the special varType %DATASETID%.
-In this case the Dataset has been previously fetch in a directory in $CSM_PARAMETERS_ABSOLUTE_PATH/{%DATASETID%}.
+In this case the Dataset has been previously fetch in a directory in $CSM_PARAMETERS_ABSOLUTE_PATH/{%PARAMETERID%}.
 
 ## Packaging
-If the Parameter Handler project is stored in local default path run_templates/%CSM_RUNTEMPLATE_ID%/parameters_handler/ within the Project Solution, it will be automatically package in the Solution container image when running:
+If the Parameter Handler project is stored in local default path code/run_templates/%CSM_RUNTEMPLATE_ID%/parameters_handler/ within the Project Solution, it will be automatically package in the Solution container image when running:
 ``` bash
 csm twin-engine docker release [options]
 ```
