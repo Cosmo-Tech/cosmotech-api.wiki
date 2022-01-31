@@ -12,6 +12,11 @@ Your Python module must return a return code of 0 if everyting ran fine or anoth
 
 Apart this predefined settings, you can organize your project as you want.
 
+## Env vars
+Each handlers will receive from the platform a numbers of Environment Variables in order to handle data and collaborate with other cloud services.
+
+Please find the list in the page [Step Handler Env Vars](Step-Handler-Env-Vars).
+
 ## Local deployment
 Run templates step handlers must be available in Cosmo Tech project directory under code/run_templates/%CSM_RUN_TEMPLATE_ID%/.
 Each resource handler as its own directory:
