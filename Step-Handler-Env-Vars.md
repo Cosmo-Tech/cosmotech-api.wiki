@@ -15,3 +15,5 @@ Step handlers will be run in a context of Environment variables given by the pla
 * CSM_CONTAINER_MODE:                       Solution run mode (can be an array): handle-parameters, validate, prerun, engine, postrun
 * CSM_PROBES_MEASURES_TOPIC:                Event Hub URI for probes measures in the form amqps://[CLUSTER].servicebus.windows.net/[EVENT_HUB_NAME]
 * CSM_SIMULATION:                           Cosmo Tech Simulation name in case of direct run
+* CSM_ORGANIZATION_ID:                      Cosmo Tech Organization Id
+* CSM_WORKSPACE_ID:                         Cosmo Tech Workspace Id
